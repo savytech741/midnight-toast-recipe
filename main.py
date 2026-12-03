@@ -27,14 +27,13 @@ def main() -> int:
         print(f"FAIL: entry length {len(text)} chars, must be 1-600", file=sys.stderr)
         return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    paths = []
     if out_dir:
-        paths.append(os.path.join(out_dir, "entry.txt"))
-    paths.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt"))
-    for path in paths:
-        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(text)
+        path = os.path.join(out_dir, "entry.txt")
+    else:
+        path = os.path.join(os.getcwd(), "entry.txt")
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
     print(text, end="")
     print(f"[ok] entry.txt written, {len(text)} characters")
     return 0
